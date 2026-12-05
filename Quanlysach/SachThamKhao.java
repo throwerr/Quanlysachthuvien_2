@@ -7,27 +7,31 @@ public class SachThamKhao extends Sach {
     }
 
     public SachThamKhao(String maSach, String ngayNhap, double donGia,
-                       int soLuong, String nhaXuatBan, double thue) {
+                        int soLuong, String nhaXuatBan, double thue) {
         super(maSach, ngayNhap, donGia, soLuong, nhaXuatBan);
         this.thue = thue;
+        tinhThanhTien();
     }
 
+    @Override
     public void Nhap(Scanner sc) {
         super.Nhap(sc);
-
         System.out.print("Nhap tien thue: ");
         thue = sc.nextDouble();
         sc.nextLine();
+        tinhThanhTien();
     }
 
-    public double ThanhTien() {
-        return soLuong * donGia + thue;
+    @Override
+    public void tinhThanhTien() {
+        this.thanhTien = soLuong * donGia + thue;
     }
 
+    @Override
     public void Xuat() {
         super.Xuat();
         System.out.println("Thue: " + thue);
-        System.out.println("Thanh tien: " + ThanhTien());
+        System.out.println("Thanh tien: " + thanhTien);
         System.out.println("--------------------");
     }
 }
