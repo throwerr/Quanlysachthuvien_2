@@ -1,5 +1,4 @@
 import java.util.Scanner;
-
 public class SachThamKhao extends Sach {
     private double thue;
 
@@ -16,15 +15,17 @@ public class SachThamKhao extends Sach {
     @Override
     public void Nhap(Scanner sc) {
         super.Nhap(sc);
+
         System.out.print("Nhap tien thue: ");
         thue = sc.nextDouble();
         sc.nextLine();
+
         tinhThanhTien();
     }
 
     @Override
     public void tinhThanhTien() {
-        this.thanhTien = soLuong * donGia + thue;
+        thanhTien = soLuong * donGia + thue;
     }
 
     @Override

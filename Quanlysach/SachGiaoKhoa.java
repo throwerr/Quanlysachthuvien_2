@@ -1,5 +1,4 @@
 import java.util.Scanner;
-
 public class SachGiaoKhoa extends Sach {
     private String tinhTrang;
 
@@ -10,26 +9,28 @@ public class SachGiaoKhoa extends Sach {
                         int soLuong, String nhaXuatBan, String tinhTrang) {
         super(maSach, ngayNhap, donGia, soLuong, nhaXuatBan);
         this.tinhTrang = tinhTrang;
-        tinhThanhTien(); // Tự động tính tiền khi khởi tạo có tham số
+        tinhThanhTien();
     }
 
     @Override
     public void Nhap(Scanner sc) {
         super.Nhap(sc);
+
         do {
             System.out.print("Nhap tinh trang (moi/cu): ");
             tinhTrang = sc.nextLine();
         } while (!tinhTrang.equalsIgnoreCase("moi")
                 && !tinhTrang.equalsIgnoreCase("cu"));
-        tinhThanhTien(); // Tính tiền ngay sau khi nhập xong
+
+        tinhThanhTien();
     }
 
     @Override
     public void tinhThanhTien() {
-        if (tinhTrang.equalsIgnoreCase("moi")) {
-            this.thanhTien = soLuong * donGia;
+        if ("moi".equalsIgnoreCase(tinhTrang)) {
+            thanhTien = soLuong * donGia;
         } else {
-            this.thanhTien = soLuong * donGia * 0.5;
+            thanhTien = soLuong * donGia * 0.5;
         }
     }
 
