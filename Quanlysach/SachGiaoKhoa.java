@@ -1,44 +1,37 @@
-import java.util.Scanner;
+import java.util.Date;
+
 public class SachGiaoKhoa extends Sach {
-    private String tinhTrang;
+    private boolean moi;
 
-    public SachGiaoKhoa() {
+    public SachGiaoKhoa(String maSach, String tieuDe, String tacGia, int namXuatBan,
+                       Date ngayNhap, String nhaXuatBan, double donGia, int soLuong, boolean moi) {
+        super(maSach, tieuDe, tacGia, namXuatBan, ngayNhap, nhaXuatBan, donGia, soLuong);
+        setMoi(moi);
     }
 
-    public SachGiaoKhoa(String maSach, String ngayNhap, double donGia,
-                        int soLuong, String nhaXuatBan, String tinhTrang) {
-        super(maSach, ngayNhap, donGia, soLuong, nhaXuatBan);
-        this.tinhTrang = tinhTrang;
-        tinhThanhTien();
+    public boolean isMoi() {
+        return moi;
     }
 
-    @Override
-    public void Nhap(Scanner sc) {
-        super.Nhap(sc);
-
-        do {
-            System.out.print("Nhap tinh trang (moi/cu): ");
-            tinhTrang = sc.nextLine();
-        } while (!tinhTrang.equalsIgnoreCase("moi")
-                && !tinhTrang.equalsIgnoreCase("cu"));
-
-        tinhThanhTien();
+    public void setMoi(boolean moi) {
+        this.moi = moi;
     }
 
     @Override
-    public void tinhThanhTien() {
-        if ("moi".equalsIgnoreCase(tinhTrang)) {
-            thanhTien = soLuong * donGia;
-        } else {
-            thanhTien = soLuong * donGia * 0.5;
+    public double tinhThanhTien() {
+        if (moi) {
+            return getSoLuong() * getDonGia();
         }
+        return getSoLuong() * getDonGia() * 0.5;
     }
 
     @Override
-    public void Xuat() {
-        super.Xuat();
-        System.out.println("Tinh trang: " + tinhTrang);
-        System.out.println("Thanh tien: " + thanhTien);
-        System.out.println("--------------------");
+    public String toString() {
+        String tinhTrang = "Cu";
+        if (moi) {
+            tinhTrang = "Moi";
+        }
+        return "[SGK] " + super.toString() + " | " + tinhTrang
+                + " | Thanh tien: " + tinhThanhTien();
     }
 }
